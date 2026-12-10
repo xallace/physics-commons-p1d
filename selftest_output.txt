@@ -1,0 +1,21 @@
+PASS  A = 0: bare wall gives J = 1                                        J = 0.999999970
+PASS  A = 0: PC-851 record value reproduced                               J = 0.06990465993143667 (PC-851 checker 0.0699046599314381)
+PASS  P1D-19-e90: bare-wall restitution e = 0.9000                        e = 0.899998 for A = 0.07036
+PASS  P1D-19-e70: bare-wall restitution e = 0.7000                        e = 0.699985 for A = 0.2508
+PASS  bare wall: kinetic energy left = e^2, rest dissipated               J = 0.942332, KE left 0.810005, dissipated 0.189997, balance error 1.8e-06
+PASS  J invariant under speed/modulus with A scaled                       0.290099073 vs 0.290099073
+PASS  energy balance closes, final state ordered, diagnostics consistent  balance error 2.1e-07, dissipated 0.2837, 1 wall episodes
+PASS  damped run converges (|J(h) - J(h/2)| <= TOL_CONV)                  J(h) 0.066125223, J(h/2) 0.066125224
+PASS  RK4 cross-check (damped)                                            Verlet 0.29009907, RK4 0.29009906
+PASS  rejects: too few radii                                              radii must be a list of exactly 19 numbers
+PASS  rejects: radius below rmin                                          radius 1 = 0.1 outside [0.135, 1]
+PASS  rejects: radius above rmax                                          radius 1 = 1.2 outside [0.135, 1]
+PASS  rejects: length exceeded                                            sum of radii 9.5 exceeds 7.88
+PASS  rejects: NaN radius                                                 radius 1 is not a finite number
+PASS  rejects: string radius                                              radius 1 is not a finite number
+PASS  rejects: unknown instance                                           unknown instance 'P1-19' (known: P1D-19-e90, P1D-19-e70)
+PASS  rejects: false claim                                                claimed_J 0.2 does not match the computed J 0.14707893 (tolerance 1e-05)
+PASS  rejects: event not finished within the step budget                  no benchmark value: coarse run: event not finished within 2000 steps
+PASS  accepts the uniform chain (P1D-19-e90)                              J = 0.22078071
+PASS  accepts the uniform chain (P1D-19-e70)                              J = 0.14707893
+20/20 passed

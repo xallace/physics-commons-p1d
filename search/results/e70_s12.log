@@ -1,0 +1,17 @@
+seed 12 gen 0 J=0.057069 evals 80 2 s
+seed 12 gen 20 J=0.052243 evals 880 45 s
+seed 12 gen 40 J=0.050104 evals 1680 91 s
+seed 12 gen 60 J=0.047917 evals 2480 149 s
+seed 12 gen 80 J=0.047897 evals 3280 208 s
+seed 12 gen 100 J=0.047255 evals 4080 258 s
+seed 12 gen 120 J=0.046398 evals 4880 308 s
+seed 12 gen 140 J=0.045350 evals 5680 355 s
+seed 12 gen 160 J=0.044506 evals 6480 404 s
+seed 12 gen 180 J=0.044097 evals 7280 459 s
+seed 12 gen 200 J=0.043942 evals 8080 512 s
+seed 12 gen 220 J=0.043860 evals 8880 561 s
+seed 12 gen 240 J=0.043797 evals 9680 606 s
+seed 12 gen 260 J=0.043729 evals 10480 649 s
+seed 12 gen 280 J=0.043703 evals 11280 694 s
+seed 12 gen 299 J=0.043683 evals 12040 739 s
+seed 12 final J=0.0436352 evals 13105 850 s

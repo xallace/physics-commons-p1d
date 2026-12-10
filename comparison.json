@@ -1,0 +1,301 @@
+{
+ "uniform_full_length": {
+  "elastic (PC-851)": {
+   "J": 0.3906976288153783,
+   "error_estimate": 2.721238773761847e-07,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 1.4007132171198544e-17
+  },
+  "P1D-19-e90": {
+   "J": 0.22078002611290667,
+   "error_estimate": 5.781319955359502e-07,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.36373416766112227
+  },
+  "P1D-19-e70": {
+   "J": 0.1470785787358031,
+   "error_estimate": 9.603749462350208e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.40600495691272925
+  }
+ },
+ "fpd_tapered_q09": {
+  "elastic (PC-851)": {
+   "J": 0.22984113583207383,
+   "error_estimate": 1.430377387090509e-07,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 6.598823492409199e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.0891416133684208,
+   "error_estimate": 3.4001850455582052e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.8062087391348456
+  },
+  "P1D-19-e70": {
+   "J": 0.059816429818916654,
+   "error_estimate": 2.0329382806790384e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.812434873750477
+  }
+ },
+ "best_taper_down": {
+  "elastic (PC-851)": {
+   "J": 0.11412022549885609,
+   "error_estimate": 1.2061204811564252e-06,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": -3.8419577240030814e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.08090054523357172,
+   "error_estimate": 1.1129327228317127e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.045138870884354726
+  },
+  "P1D-19-e70": {
+   "J": 0.07460325264825128,
+   "error_estimate": 1.873654703610228e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.08033927742471754
+  }
+ },
+ "best_decorated_tapered": {
+  "elastic (PC-851)": {
+   "J": 0.1333153515783263,
+   "error_estimate": 1.2984898086117653e-06,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 6.1452784803809165e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.08742769480013132,
+   "error_estimate": 1.8635722964788215e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.13714707831746872
+  },
+  "P1D-19-e70": {
+   "J": 0.07619014465993705,
+   "error_estimate": 2.485025241139027e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.17181091719383088
+  }
+ },
+ "all_minimum": {
+  "elastic (PC-851)": {
+   "J": 0.1070997836347014,
+   "error_estimate": 1.4985254104584362e-06,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 4.786292875218046e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.07912374274154842,
+   "error_estimate": 1.0331595440282726e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.040440646624576776
+  },
+  "P1D-19-e70": {
+   "J": 0.07360610163224572,
+   "error_estimate": 2.0881610792352254e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.07572085506826844
+  }
+ },
+ "block_family_best": {
+  "elastic (PC-851)": {
+   "J": 0.07551600716147597,
+   "error_estimate": 1.986055922960824e-07,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 8.61028161794742e-20
+  },
+  "P1D-19-e90": {
+   "J": 0.06186544480849137,
+   "error_estimate": 1.3932891738492141e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.33651030727834164
+  },
+  "P1D-19-e70": {
+   "J": 0.05982809918045323,
+   "error_estimate": 5.4476070668330046e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.5500729556401189
+  }
+ },
+ "pc851_proposer_record": {
+  "elastic (PC-851)": {
+   "J": 0.06990465993143667,
+   "error_estimate": 3.3583639152031296e-08,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": -5.740108154293117e-19
+  },
+  "P1D-19-e90": {
+   "J": 0.06612522464373899,
+   "error_estimate": 5.210282205680983e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.25536530050747963
+  },
+  "P1D-19-e70": {
+   "J": 0.07236437924938721,
+   "error_estimate": 3.2489938054750905e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.37072946618611635
+  }
+ },
+ "fpd_ga_journal": {
+  "elastic (PC-851)": {
+   "J": 0.08523505144249273,
+   "error_estimate": 6.629345862541047e-08,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": -4.223289858745695e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.0842876755626213,
+   "error_estimate": 2.9433276186689267e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.4991270547208511
+  },
+  "P1D-19-e70": {
+   "J": 0.08040497023438206,
+   "error_estimate": 3.385477407672847e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.6644416287168534
+  }
+ },
+ "two_subchain_best": {
+  "elastic (PC-851)": {
+   "J": 0.10641221216117817,
+   "error_estimate": 1.144339809420562e-06,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 3.591873939242125e-19
+  },
+  "P1D-19-e90": {
+   "J": 0.07488941971563637,
+   "error_estimate": 9.902346119009902e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.3646550276601887
+  },
+  "P1D-19-e70": {
+   "J": 0.05706891286220626,
+   "error_estimate": 3.2149336896362493e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.7114671350498731
+  }
+ },
+ "pc851_389": {
+  "elastic (PC-851)": {
+   "J": 0.06618641200022447,
+   "error_estimate": 1.3578086638839823e-07,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": -1.476638107132575e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.0598351102325684,
+   "error_estimate": 4.657321778234191e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.3334577450389856
+  },
+  "P1D-19-e70": {
+   "J": 0.06237591523560227,
+   "error_estimate": 7.242194020410745e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.5348819045195194
+  }
+ },
+ "pc851_392": {
+  "elastic (PC-851)": {
+   "J": 0.06968030085527743,
+   "error_estimate": 7.304264102355369e-08,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 2.2916783832242565e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.0661055578096611,
+   "error_estimate": 6.521002580509953e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.2587359442105762
+  },
+  "P1D-19-e70": {
+   "J": 0.07202853192417905,
+   "error_estimate": 4.443708919351271e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.3725462883998381
+  }
+ },
+ "record_e90": {
+  "elastic (PC-851)": {
+   "J": 0.07139195031693843,
+   "error_estimate": 7.934910729405036e-08,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": -9.04388493779577e-19
+  },
+  "P1D-19-e90": {
+   "J": 0.05754254112238869,
+   "error_estimate": 5.221869559442667e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.33676044742048145
+  },
+  "P1D-19-e70": {
+   "J": 0.0615976777135733,
+   "error_estimate": 2.498051418498015e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.5351942787762902
+  }
+ },
+ "record_e70": {
+  "elastic (PC-851)": {
+   "J": 0.10337501121055463,
+   "error_estimate": 4.031932274162209e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 9.068950396902293e-18
+  },
+  "P1D-19-e90": {
+   "J": 0.06924990075179215,
+   "error_estimate": 4.054526575592021e-10,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.7135456299392148
+  },
+  "P1D-19-e70": {
+   "J": 0.04361364946738177,
+   "error_estimate": 1.9269322295197475e-09,
+   "accepted": true,
+   "reason": null,
+   "dissipated_fraction": 0.839158689352718
+  }
+ }
+}
