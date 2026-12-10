@@ -125,5 +125,6 @@
  },
  "sum_r": 7.25642,
  "record_J": 0.043614,
+ "accept_max_J": 0.043514,
  "improves_record": false
 }

@@ -36,23 +36,37 @@ The submission format is `{"instance": "P1D-19-e90", "radii": [r_1, …, r_19], 
 The checker works like the PC-851 checker:
 
 1. It verifies the bounds and the length constraint.
-2. It integrates with velocity Verlet at two step sizes, h = 0.01 and h = 0.005 of the smallest contact time scale. The damping force at the new positions uses the predicted velocity v + a·dt, which keeps the scheme second order. Free flight between contacts is advanced exactly. The run ends when no further contact is possible.
-3. It refines the wall-force peak with a parabola and combines the two runs by Richardson extrapolation.
+2. It integrates with a velocity-Verlet-type predictor-corrector at two step sizes, h = 0.01 and h = 0.005 of the smallest contact time scale. The damping force at the new positions uses the predicted velocity v + a·dt. For smooth forces this scheme is second order; for the tensionless Kuwabara–Kono law no convergence order is claimed, because contact onset (√δ), the clamp at F = 0 and separation are not smooth (see *Convergence study* below). Free flight between contacts is advanced exactly. The run ends when no further contact is possible.
+3. It refines the wall-force peak with a parabola and combines the two runs by nominal second-order Richardson extrapolation, J_bench = (4 J_{h/2} − J_h)/3, with the error estimate |J_h − J_{h/2}|/3. Both are heuristics, not error bounds.
 
-A design gets a benchmark value only if both runs finish within the step budget and differ by at most 10⁻⁵. A claim must match the benchmark value to within 10⁻⁵, and a new record must beat the old one by at least 10⁻⁴.
+A design gets a benchmark value only if both runs finish within the step budget and differ by at most 10⁻⁵. A claim must match the benchmark value to within 10⁻⁵.
+
+**Reference scores and acceptance.** The checker uses the reference scores `record_J` = 0.057543 (e90) and 0.043614 (e70), the benchmark values of the record designs (0.05754254 and 0.04361365) rounded up to six decimals. A submission improves the record if its benchmark J ≤ `accept_max_J` = 0.057443 (e90) or 0.043514 (e70), i.e. by at least 10⁻⁴. Both numbers are in every verdict. Acceptance refers to this fixed benchmark, not to the continuous-time peak force: a finer step or another integrator can change J slightly, and for a design within that change of `accept_max_J` it could reverse the decision. Agreement of the two prescribed step sizes does not exclude this. For such borderline designs (and for every record claim) the verdict adds a note, and further refinement and an independent integration are recommended and reported separately from the benchmark verdict.
 
 **Status of the values.** J is a numerical benchmark, not a validated enclosure. The verdict reports, for both runs, the stopping diagnostics, the energy balance (kinetic energy left plus dissipated work against the initial energy) and the wall-contact episodes with their peaks.
 
-`python check.py --selftest` runs 20 tests (output in `selftest_output.txt`):
+`python check.py --selftest` runs 22 tests (output in `selftest_output.txt`):
 
+- the acceptance thresholds equal the reference scores minus 10⁻⁴;
 - A = 0 gives the bare-wall value J = 1 and reproduces the PC-851 record value;
 - the bare-wall restitution matches e for both instances, and the kinetic energy left is e²;
 - J is invariant under speed and modulus scaling;
-- the energy balance closes, and the step size converges;
+- the energy balance closes, and the two step sizes agree;
 - an independent RK4 integrator agrees;
 - nine false submissions are rejected, and the uniform chain is accepted for both instances.
 
 A check takes about 7 s per design.
+
+## Convergence study
+
+`convergence.py` runs the checker's integrator at h = 0.02, 0.01, 0.005, 0.0025 and 0.00125 for 11 designs (bare wall, both records, PC-851 #389, uniform chain, tapered chain 0.9^i, ordered heavy/light chain, four seeded random feasible chains) and both instances, and `convergence_reference.py` computes reference values with SciPy DOP853 (rtol 10⁻¹² and 10⁻¹⁰). Results: `convergence.md`, `convergence.json`, `convergence_reference.json`.
+
+What it shows (empirical observations, not a proof of any order):
+
+- **Single damped contact (bare wall):** the error against DOP853 falls with an observed order of about 1.5 (1.53–1.59 at e90, 1.49 at all levels at e70), not 2. The elastic control (A = 0, exact J = 1) gives 2.01–2.03 with the same code. A plausible cause is contact onset: with damping the force starts as F ≈ κ A v^{3/2} t^{1/2}, whose time derivative is unbounded, while the elastic force starts as t^{3/2}. We have not proved this.
+- **Chains:** the observed orders are irregular and scatter between about 0 and 3.4. The uniform chain (1.95–1.98 at e90, 1.74–1.89 at e70) and three of the four random chains at e90 are close to 2. The record-type designs (both records, #389, ordered heavy/light) mostly lie between 1 and 1.6, with single values outside; the tapered chain gives 2.4–3.4 at e90 and 1.2–1.4 at e70. Many differences are only 10⁻⁹–10⁻¹⁰, where round-off, the reference error and the parabolic peak refinement also matter.
+- **Error estimate:** the checker's estimate |J_h − J_{h/2}|/3 understates the deviation of the benchmark from the DOP853 reference in 7 of 22 cases, by up to a factor of 3.2 (record e70 design at e90: 1.3·10⁻⁹ against 4.1·10⁻¹⁰). In one of them (random_1 at e90, factor 15.6) the deviation is of the same size as the reference's own uncertainty. The estimate is therefore a heuristic, not a bound.
+- **Size of the deviations:** benchmark minus reference is at most 1.4·10⁻⁸ in absolute value for all 20 chains, −2.2·10⁻⁹ for the e90 record and +4.0·10⁻¹⁰ for the e70 record; it is 3·10⁻⁶ and 9·10⁻⁶ for the bare wall. These are four to five orders of magnitude below the record margin of 10⁻⁴, so the record verdicts are not sensitive to refinement. This is an observation on this sample, not a guarantee for every design: a decision near `accept_max_J` could still change.
 
 ## Results so far
 
@@ -77,6 +91,7 @@ The comparison of all designs is in `comparison.md`. The main observations:
 | `example_e90.json`, `example_e70.json` | record submissions |
 | `record_verdict_e90.json`, `record_verdict_e70.json` | full checker output for the records |
 | `selftest_output.txt` | output of `check.py --selftest` |
+| `regen_outputs.py` | regenerates the two record verdicts and `selftest_output.txt` (UTF-8, LF) |
 | `designs.json` | radii of all comparison designs and the records |
 | `compare.py` → `comparison.md`, `comparison.json` | benchmark values of all designs, elastic and both instances |
 | `search/sim_kk.js` | fast simulator (Node.js), same model as `check.py` |
@@ -84,6 +99,8 @@ The comparison of all designs is in `comparison.md`. The main observations:
 | `search/opt_kk.js`, `search/starts.json` | record search: differential evolution and pattern search, seeded with the comparison designs |
 | `search/results/` | results and logs of the eight record searches (seeds 11–14 per instance) |
 | `search/indep_kk_dop853.py` | independent check with SciPy DOP853 |
+| `convergence.py` → `convergence.md`, `convergence.json` | step-size study, h = 0.02 … 0.00125, observed orders |
+| `convergence_reference.py` → `convergence_reference.json` | DOP853 reference values for the study (needs NumPy, SciPy) |
 | `log.md` | work log |
 | `LICENSE` | MIT licence for the code |
 

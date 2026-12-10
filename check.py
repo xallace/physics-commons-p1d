@@ -22,12 +22,21 @@ Submission format:
   {"instance": "P1D-19-e90", "radii": [r_1, ..., r_N], "claimed_J": 0.0598}
   r_1 is the bead touching the striker, r_N the bead touching the wall. claimed_J is optional.
 
-Status of the numbers: J is a numerical benchmark value, not a validated enclosure. It comes from
-velocity Verlet at two step sizes (h and h/2 of the smallest contact time scale; the damping force uses
-the predicted velocity v + a dt, which keeps the scheme second order) and a Richardson estimate. A design
-is accepted only if both runs reach the end of the event and agree within TOL_CONV. The verdict reports
-stopping and energy-balance diagnostics (kinetic energy left + dissipated work = initial energy) and the
+Status of the numbers: J is a numerical benchmark value, not a validated enclosure. It comes from a
+velocity-Verlet-type predictor-corrector at two step sizes (h and h/2 of the smallest contact time
+scale; the damping force at the new positions uses the predicted velocity v + a dt). For smooth forces
+this scheme is second order, but no convergence order is claimed for the present tensionless
+Kuwabara-Kono law: contact onset (sqrt(delta)), the clamp at F = 0 and separation are not smooth, so
+the observed order can differ from 2 (see convergence.py / convergence.md for an empirical study).
+The two runs are combined by nominal second-order Richardson extrapolation, and |J_h - J_h/2| / 3 is
+reported as an error estimate; both are heuristics, not error bounds. A design gets a benchmark value
+only if both runs reach the end of the event and agree within TOL_CONV. The verdict reports stopping
+and energy-balance diagnostics (kinetic energy left + dissipated work = initial energy) and the
 wall-contact episodes with their peaks.
+
+Acceptance is defined relative to this fixed benchmark (h = 0.01 and 0.005, Richardson value), not
+relative to the continuous-time peak force. A finer step or another integrator may change J slightly,
+and for a design within that change of the acceptance threshold it could reverse the decision.
 
 Pure Python 3.8+, no dependencies. Walter Lehn (xallace), 2026-12-10, written with the help of
 Claude (Anthropic). Built on the PC-851 checker (github.com/xallace/physics-commons-p1).
@@ -40,16 +49,16 @@ F_REF = 2.0 * (5.0 / 8.0) ** 0.6
 
 # Instance data. A is the dimensionless Kuwabara-Kono constant; e_wall is, for information only, the
 # coefficient of restitution of the striker on the bare wall at unit speed for that A (computed by
-# this model, see the self-test). record_J is the best benchmark value known to the proposer when the
-# problem was submitted; improvements must beat it by RECORD_MARGIN. Box and length constraints are
-# those of PC-851 (P1-19).
+# this model, see the self-test). record_J is the reference score: the benchmark value of the
+# proposer's record design (0.05754254 for e90, 0.04361365 for e70, see example_e90.json and
+# example_e70.json), rounded up to six decimals. accept_max_J = record_J - RECORD_MARGIN, written out
+# as an exact decimal: a submission improves the record if its benchmark J is <= accept_max_J.
+# Box and length constraints are those of PC-851 (P1-19).
 INSTANCES = {
-    # record_J: benchmark J = 0.05754254 (e90) and 0.04361365 (e70) of the proposer's designs
-    # (example_e90.json, example_e70.json), rounded up.
     "P1D-19-e90": {"N": 19, "rmin": 0.135, "rmax": 1.0, "sum_max": 7.88, "A": 0.07036, "e_wall": 0.9000,
-                   "record_J": 0.057543},
+                   "record_J": 0.057543, "accept_max_J": 0.057443},
     "P1D-19-e70": {"N": 19, "rmin": 0.135, "rmax": 1.0, "sum_max": 7.88, "A": 0.2508, "e_wall": 0.7000,
-                   "record_J": 0.043614},
+                   "record_J": 0.043614, "accept_max_J": 0.043514},
 }
 
 H_COARSE = 0.01        # time step as a fraction of the smallest contact time scale
@@ -252,7 +261,9 @@ def evaluate(radii, A, max_steps=MAX_STEPS):
     if not f["ok"]:
         return {"accepted": False, "reason": "fine run: " + f["reason"]}
     diff = abs(c["J"] - f["J"])
-    # second-order scheme: Richardson extrapolation of the two runs
+    # nominal second-order Richardson extrapolation of the two runs (a heuristic: the observed order of
+    # the nonsmooth damped contact law is not guaranteed to be 2); diff / 3 is the matching heuristic
+    # error estimate of the fine run, not an error bound
     out = {"J": f["J"] + (f["J"] - c["J"]) / 3.0, "J_h": c["J"], "J_h2": f["J"], "error_estimate": diff / 3.0,
            "t_peak": f["t_peak"], "t_end": f["t_end"], "steps_fine": f["steps"],
            "dissipated_fraction": f["dissipated_fraction"], "energy_balance_error": f["energy_balance_error"],
@@ -316,8 +327,13 @@ def check(sub, max_steps=MAX_STEPS):
                        % (claimed, cert["J"], TOL_CLAIM))
     verdict["valid"] = not reasons
     rec = inst.get("record_J")
+    thr = inst.get("accept_max_J")
     verdict["record_J"] = rec
-    verdict["improves_record"] = bool(verdict["valid"] and rec is not None and cert["J"] <= rec - RECORD_MARGIN)
+    verdict["accept_max_J"] = thr
+    verdict["improves_record"] = bool(verdict["valid"] and thr is not None and cert["J"] <= thr)
+    if verdict["improves_record"] or (thr is not None and abs(cert["J"] - thr) <= 1e-6):
+        verdict["note"] = ("benchmark verdict only; J lies within 1e-6 of accept_max_J or improves the record: "
+                           "a finer step or an independent integration is recommended and is reported separately")
     if reasons:
         verdict["reasons"] = reasons
     return verdict
@@ -388,6 +404,11 @@ def selftest():
     def rec(name, ok, detail):
         results.append((name, bool(ok), detail))
 
+    # 0. acceptance thresholds are exactly record_J - RECORD_MARGIN
+    for name, inst in INSTANCES.items():
+        rec("%s: accept_max_J = record_J - 1e-4" % name,
+            abs(inst["accept_max_J"] - (inst["record_J"] - RECORD_MARGIN)) < 1e-15,
+            "record_J %.6f, accept_max_J %.6f" % (inst["record_J"], inst["accept_max_J"]))
     # 1. A = 0 reproduces PC-851: bare wall J = 1 and the PC-851 record value
     r = evaluate([], 0.0)
     rec("A = 0: bare wall gives J = 1", r["accepted"] and abs(r["J"] - 1) < 1e-6, "J = %.9f" % r["J"])
@@ -424,7 +445,7 @@ def selftest():
         rr["energy_balance_error"] < 1e-5 and ordered and stop_ok,
         "balance error %.1e, dissipated %.4f, %d wall episodes"
         % (rr["energy_balance_error"], rr["dissipated_fraction"], rr["wall_episodes"]))
-    # 6. second order: the Richardson estimate is small and consistent for the PC-851 record design
+    # 6. step-size agreement for a damped chain (an empirical check, not a proof of an order)
     r90 = evaluate(PC851_RECORD, A)
     rec("damped run converges (|J(h) - J(h/2)| <= TOL_CONV)", r90["accepted"],
         "J(h) %.9f, J(h/2) %.9f" % (r90["J_h"], r90["J_h2"]))

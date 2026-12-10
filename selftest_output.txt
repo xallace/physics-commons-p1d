@@ -1,3 +1,5 @@
+PASS  P1D-19-e90: accept_max_J = record_J - 1e-4                          record_J 0.057543, accept_max_J 0.057443
+PASS  P1D-19-e70: accept_max_J = record_J - 1e-4                          record_J 0.043614, accept_max_J 0.043514
 PASS  A = 0: bare wall gives J = 1                                        J = 0.999999970
 PASS  A = 0: PC-851 record value reproduced                               J = 0.06990465993143667 (PC-851 checker 0.0699046599314381)
 PASS  P1D-19-e90: bare-wall restitution e = 0.9000                        e = 0.899998 for A = 0.07036
@@ -18,4 +20,4 @@ PASS  rejects: false claim                                                claime
 PASS  rejects: event not finished within the step budget                  no benchmark value: coarse run: event not finished within 2000 steps
 PASS  accepts the uniform chain (P1D-19-e90)                              J = 0.22078071
 PASS  accepts the uniform chain (P1D-19-e70)                              J = 0.14707893
-20/20 passed
+22/22 passed
