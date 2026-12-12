@@ -1,6 +1,6 @@
 # Size-optimal granular protector with contact dissipation (P1D-19)
 
-These are the materials for a problem proposed to Physics Commons on 2026-12-10 ([issue #475](https://github.com/OpenRSI-Foundation/physics-commons/issues/475)) as a damped variant of [PC-851](https://github.com/OpenRSI-Foundation/physics-commons/issues/178), the size-optimal Hertzian granular protector. They contain the checker, example submissions, benchmark values for comparison designs, the record designs and the search code that found them.
+Physics Commons accepted this damped variant of PC-851 as **PC-90021** on 10 December 2026 ([acceptance in issue #475](https://github.com/OpenRSI-Foundation/physics-commons/issues/475)).
 
 ## Problem
 
